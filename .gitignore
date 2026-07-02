@@ -1,0 +1,7 @@
+productivity.sqlite
+*.sqlite
+*.db
+*.exe
+*.log
+*.lnk
+

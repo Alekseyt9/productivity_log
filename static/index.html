@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Паттерны дня</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Трекер паттернов эффективности">
+      <header class="topbar">
+        <div>
+          <h1>Паттерны дня</h1>
+          <p id="today"></p>
+        </div>
+        <div class="topbar-actions">
+          <button id="exportButton" type="button">Экспорт</button>
+          <button id="resetButton" type="button" class="danger">Сбросить</button>
+        </div>
+      </header>
+
+      <section class="board">
+        <article class="lane lane-good" data-kind="patterns">
+          <header class="lane-header">
+            <div>
+              <h2>Паттерны эффективности</h2>
+              <p><span id="patternsCount">0</span> за сегодня</p>
+            </div>
+          </header>
+
+          <div class="tag-tools">
+            <label>
+              <span>Поиск по тегам</span>
+              <input data-search="patterns" type="search" placeholder="Начните вводить текст..." autocomplete="off" />
+            </label>
+            <div class="tags" data-tags="patterns" aria-label="Список паттернов"></div>
+            <form class="tag-form" data-tag-form="patterns">
+              <input name="text" type="text" placeholder="Новый тег паттерна..." autocomplete="off" />
+              <button type="submit">Добавить тег</button>
+            </form>
+          </div>
+
+          <ol class="entries" data-entries="patterns" aria-label="Добавленные паттерны"></ol>
+        </article>
+
+        <article class="lane lane-bad" data-kind="antipatterns">
+          <header class="lane-header">
+            <div>
+              <h2>Антипаттерны</h2>
+              <p><span id="antipatternsCount">0</span> за сегодня</p>
+            </div>
+          </header>
+
+          <div class="tag-tools">
+            <label>
+              <span>Поиск по тегам</span>
+              <input data-search="antipatterns" type="search" placeholder="Начните вводить текст..." autocomplete="off" />
+            </label>
+            <div class="tags" data-tags="antipatterns" aria-label="Список антипаттернов"></div>
+            <form class="tag-form" data-tag-form="antipatterns">
+              <input name="text" type="text" placeholder="Новый тег антипаттерна..." autocomplete="off" />
+              <button type="submit">Добавить тег</button>
+            </form>
+          </div>
+
+          <ol class="entries" data-entries="antipatterns" aria-label="Добавленные антипаттерны"></ol>
+        </article>
+      </section>
+    </main>
+
+    <template id="entryTemplate">
+      <li class="entry">
+        <time></time>
+        <span></span>
+        <button type="button" aria-label="Удалить запись">×</button>
+      </li>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
